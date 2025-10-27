@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#F5F5F5">
+
+    <!-- Judul -->
+    <TextView
+        android:id="@+id/tvDetailJudul"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="🧾 Detail Transaksi Harian"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#212121"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Garis Dekoratif -->
+    <View
+        android:id="@+id/decorLine"
+        android:layout_width="40dp"
+        android:layout_height="3dp"
+        android:background="#6200EE"
+        app:layout_constraintTop_toBottomOf="@id/tvDetailJudul"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
+
+    <!-- Tanggal Dipilih -->
+    <TextView
+        android:id="@+id/tvTanggalDipilih"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="21 Jun 2025"
+        android:textSize="16sp"
+        android:textColor="#616161"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/decorLine"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <!-- Total Pengeluaran -->
+    <TextView
+        android:id="@+id/tvTotalPengeluaran"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Total Pengeluaran: Rp0,00"
+        android:textColor="#F44336"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/tvTanggalDipilih"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="6dp" />
+
+    <!-- RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewDetail"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingTop="12dp"
+        android:scrollbars="vertical"
+        app:layout_constraintTop_toBottomOf="@id/tvTotalPengeluaran"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

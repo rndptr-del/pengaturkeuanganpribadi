@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2F4F7"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <!-- Judul -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tambah Transaksi"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:layout_marginBottom="24dp" />
+        <Spinner
+            android:id="@+id/spinnerKategori"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="24dp"
+            android:entries="@array/kategori_array"
+            android:background="@drawable/bg_input_add"
+            android:padding="10dp"
+            android:popupBackground="#FFFFFF"
+            android:spinnerMode="dropdown" />
+
+
+
+
+        <!-- Input Judul -->
+        <EditText
+            android:id="@+id/edtTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Judul Transaksi"
+            android:inputType="textCapWords|text"
+            android:background="@drawable/bg_input_add"
+            android:padding="14dp"
+            android:elevation="2dp"
+            android:textColor="#000"
+            android:textColorHint="#888"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Input Nominal -->
+        <EditText
+            android:id="@+id/edtAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Jumlah (Rp)"
+            android:inputType="numberDecimal"
+            android:background="@drawable/bg_input_add"
+            android:padding="14dp"
+            android:elevation="2dp"
+            android:textColor="#000"
+            android:textColorHint="#888"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Input Tanggal -->
+        <EditText
+            android:id="@+id/edtDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tanggal Transaksi"
+            android:focusable="false"
+            android:clickable="true"
+            android:background="@drawable/bg_input_add"
+            android:padding="14dp"
+            android:elevation="2dp"
+            android:textColor="#000"
+            android:textColorHint="#888"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Input Waktu -->
+        <EditText
+            android:id="@+id/edtTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Waktu (HH:mm)"
+            android:focusable="false"
+            android:clickable="true"
+            android:background="@drawable/bg_input_add"
+            android:padding="14dp"
+            android:elevation="2dp"
+            android:textColor="#000"
+            android:textColorHint="#888"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Jenis Transaksi -->
+        <RadioGroup
+            android:id="@+id/radioGroupType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/radioIncome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pemasukan" />
+
+            <RadioButton
+                android:id="@+id/radioExpense"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pengeluaran"
+                android:layout_marginStart="32dp" />
+        </RadioGroup>
+
+        <!-- Tombol Simpan -->
+        <Button
+            android:id="@+id/btnSaveTransaction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Simpan Transaksi"
+            android:textStyle="bold"
+            android:backgroundTint="#2196F3"
+            android:textColor="#FFFFFF"
+            android:padding="14dp"
+            android:elevation="2dp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">managementuang</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="no_account">Belum punya akun? Daftar</string>
+    <string name="judul_transaksi">Judul Transaksi</string>
+    <string name="jumlah">Jumlah (Rp)</string>
+    <string name="pemasukan">Pemasukan</string>
+    <string name="pengeluaran">Pengeluaran</string>
+    <string name="simpan">Simpan</string>
+    <string name="welcome_text">Selamat Datang di Aplikasi Keuangan</string>
+    <string name="total_balance">Total Saldo: Rp0</string>
+    <string name="add_transaction">Tambah Transaksi</string>
+    <string name="register_title">Buat Akun Baru</string>
+    <string name="email_register">Email</string>
+    <string name="password_register">Password</string>
+    <string name="register">Daftar</string>
+    <string name="already_have_account">Sudah punya akun? Login</string>
+    <string name="judul">Judul</string>
+    <string name="rp_0">Rp 0</string>
+    <string name="tipe">Tipe</string>
+    <string name="calendar_icon">Ikon Kalender</string>
+    <string name="default_web_client_id">ISI_DENGAN_CLIENT_ID_GOOGLE_SERVICES</string>
+    <string-array name="kategori_array">
+        <item>Pilih Kategori</item>
+        <item>Makanan</item>
+        <item>Transportasi</item>
+        <item>Hiburan</item>
+        <item>Tagihan</item>
+        <item>Kesehatan</item>
+        <item>Lainnya</item>
+    </string-array>
+    <string-array name="bulan_array">
+        <item>Semua</item>
+        <item>Jan 2025</item>
+        <item>Feb 2025</item>
+        <item>Mar 2025</item>
+        <item>Apr 2025</item>
+        <item>Mei 2025</item>
+        <item>Jun 2025</item>
+        <item>Jul 2025</item>
+        <item>Agu 2025</item>
+        <item>Sep 2025</item>
+        <item>Okt 2025</item>
+        <item>Nov 2025</item>
+        <item>Des 2025</item>
+    </string-array>
+
+</resources>
