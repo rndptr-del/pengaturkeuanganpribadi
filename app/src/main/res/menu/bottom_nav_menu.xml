@@ -19,5 +19,4 @@
         android:id="@+id/nav_logout"
         android:icon="@drawable/ic_logout"
         android:title="Logout" />
-
 </menu>

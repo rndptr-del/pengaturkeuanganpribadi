@@ -40,8 +40,7 @@ public class MainActivity extends AppCompatActivity {
             }
             else if (id == R.id.nav_debt) {
                 selectedFragment = new DebtFragment();
-            }
-            else if (id == R.id.nav_logout) {
+            } else if (id == R.id.nav_logout) {
                 FirebaseAuth.getInstance().signOut(); // Proses logout Firebase
                 Intent intent = new Intent(MainActivity.this, LoginActivity.class); // Kembali ke login
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK); // Hapus history

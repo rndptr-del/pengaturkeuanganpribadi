@@ -2,33 +2,30 @@ package com.randi.managementuang;
 
 public class Debt {
     private String id;
-    private String title;
-    private int amount;
+    private String uid;
+    private String name;
+    private double amount;
     private long timestamp;
-    private boolean isPaid;
 
-    public Debt() {
-        // Diperlukan untuk Firebase
-    }
+    public Debt() {} // default constructor untuk Firebase
 
-    public Debt(String id, String title, int amount, long timestamp, boolean isPaid) {
+    public Debt(String id, String uid, String name, double amount, long timestamp) {
         this.id = id;
-        this.title = title;
+        this.uid = uid;
+        this.name = name;
         this.amount = amount;
         this.timestamp = timestamp;
-        this.isPaid = isPaid;
     }
 
-    // Getter dan Setter
+    // Getter & Setter
     public String getId() { return id; }
-    public String getTitle() { return title; }
-    public int getAmount() { return amount; }
-    public long getTimestamp() { return timestamp; }
-    public boolean isPaid() { return isPaid; }
-
     public void setId(String id) { this.id = id; }
-    public void setTitle(String title) { this.title = title; }
-    public void setAmount(int amount) { this.amount = amount; }
+    public String getUid() { return uid; }
+    public void setUid(String uid) { this.uid = uid; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public double getAmount() { return amount; }
+    public void setAmount(double amount) { this.amount = amount; }
+    public long getTimestamp() { return timestamp; }
     public void setTimestamp(long timestamp) { this.timestamp = timestamp; }
-    public void setPaid(boolean paid) { isPaid = paid; }
 }

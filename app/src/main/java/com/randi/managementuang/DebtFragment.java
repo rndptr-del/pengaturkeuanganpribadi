@@ -1,12 +1,10 @@
 package com.randi.managementuang;
 
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -15,23 +13,20 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class DebtFragment extends Fragment {
 
-    private EditText etTitle, etAmount;
-    private Button btnAdd;
-    private RecyclerView rvDebts;
-    private DatabaseReference dbRef;
+    private RecyclerView rvDebtList;
+    private Button btnAddDebt;
+    private DebtAdapter debtAdapter;
     private List<Debt> debtList;
-    private DebtAdapter adapter;
+    private FirebaseUser currentUser;
 
     @Nullable
     @Override
@@ -39,62 +34,84 @@ public class DebtFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_debt, container, false);
 
-        etTitle = view.findViewById(R.id.etDebtTitle);
-        etAmount = view.findViewById(R.id.etDebtAmount);
-        btnAdd = view.findViewById(R.id.btnAddDebt);
-        rvDebts = view.findViewById(R.id.rvDebts);
-        rvDebts.setLayoutManager(new LinearLayoutManager(getContext()));
+        rvDebtList = view.findViewById(R.id.rvDebtList);
+        btnAddDebt = view.findViewById(R.id.btnAddDebt);
 
         debtList = new ArrayList<>();
-        adapter = new DebtAdapter(debtList);
-        rvDebts.setAdapter(adapter);
 
-        dbRef = FirebaseDatabase.getInstance().getReference("debts");
+        // Adapter baru dengan interface callback
+        debtAdapter = new DebtAdapter(getContext(), debtList, (debtId, amount) -> {
+            payDebt(debtId, amount);
+        });
 
-        btnAdd.setOnClickListener(v -> addDebt());
+        rvDebtList.setLayoutManager(new LinearLayoutManager(getContext()));
+        rvDebtList.setAdapter(debtAdapter);
 
-        loadDebts();
+        currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser == null) {
+            Toast.makeText(getContext(), "User belum login", Toast.LENGTH_SHORT).show();
+            return view;
+        }
+
+        fetchDebts();
+
+        btnAddDebt.setOnClickListener(v -> showAddDebtDialog());
 
         return view;
     }
 
-    private void addDebt() {
-        String title = etTitle.getText().toString();
-        String amtStr = etAmount.getText().toString();
+    private void fetchDebts() {
+        String uid = currentUser.getUid();
+        DatabaseReference debtRef = FirebaseDatabase.getInstance()
+                .getReference("users")
+                .child(uid)
+                .child("debts");
 
-        if (TextUtils.isEmpty(title) || TextUtils.isEmpty(amtStr)) {
-            Toast.makeText(getContext(), "Isi semua field!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        int amount = Integer.parseInt(amtStr);
-        String id = dbRef.push().getKey();
-
-        Debt debt = new Debt(id, title, amount, System.currentTimeMillis(), false);
-        dbRef.child(id).setValue(debt);
-
-        etTitle.setText("");
-        etAmount.setText("");
-    }
-
-    private void loadDebts() {
-        dbRef.addValueEventListener(new ValueEventListener() {
+        debtRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 debtList.clear();
                 for (DataSnapshot data : snapshot.getChildren()) {
                     Debt debt = data.getValue(Debt.class);
                     if (debt != null) {
+                        debt.setId(data.getKey());
+                        debt.setUid(uid);
                         debtList.add(debt);
                     }
                 }
-                adapter.notifyDataSetChanged();
+                debtAdapter.notifyDataSetChanged();
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(getContext(), "Gagal memuat data", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), "Gagal mengambil data hutang", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void showAddDebtDialog() {
+        AddDebtDialog dialog = new AddDebtDialog(getContext(), currentUser.getUid(), () -> {
+            fetchDebts(); // Refresh list setelah menambahkan hutang
+        });
+        dialog.show();
+    }
+
+    // Fungsi untuk melunasi hutang
+    private void payDebt(String debtId, double amount) {
+        // Logika pelunasan hutang
+        DatabaseReference debtRef = FirebaseDatabase.getInstance()
+                .getReference("users")
+                .child(currentUser.getUid())
+                .child("debts")
+                .child(debtId);
+
+        debtRef.removeValue()
+                .addOnSuccessListener(aVoid -> {
+                    Toast.makeText(getContext(), "Hutang lunas: Rp " + amount, Toast.LENGTH_SHORT).show();
+                    fetchDebts(); // refresh list
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(getContext(), "Gagal melunasi hutang", Toast.LENGTH_SHORT).show();
+                });
     }
 }

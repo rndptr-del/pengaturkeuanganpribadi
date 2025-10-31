@@ -20,19 +20,32 @@
             android:textStyle="bold"
             android:textColor="#222222"
             android:layout_marginBottom="24dp" />
+
+        <!-- Spinner Kategori -->
         <Spinner
             android:id="@+id/spinnerKategori"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="8dp"
             android:entries="@array/kategori_array"
             android:background="@drawable/bg_input_add"
             android:padding="10dp"
             android:popupBackground="#FFFFFF"
             android:spinnerMode="dropdown" />
 
-
-
+        <!-- Tombol Tambah Kategori -->
+        <Button
+            android:id="@+id/btnAddCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="➕ Tambah Kategori"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#43A047"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:elevation="2dp"/>
 
         <!-- Input Judul -->
         <EditText
